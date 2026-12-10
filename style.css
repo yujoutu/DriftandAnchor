@@ -1,0 +1,1128 @@
+/* ===== 共用設定 ===== */
+:root {
+  --paper: #f7f6f3; /* 紙張色，跟 ASCII 海洋的淺色主題一樣 */
+
+  /* 字體（從 Google Fonts 載入，見 index.html；載不到時用後面的系統字體）
+     sans  = 標題、卡片、清單：乾淨整齊，要好讀的都用它
+     serif = 敘事的句子（開場、時間軸每一站的說明）：安靜、有一點書卷氣。只用在這幾處，不要多
+     mono  = 標籤、數據、提示：呼應方格和 ASCII
+     ascii = 畫布上的 ASCII（鯨鯊、小魚、湖上的小標題）：維持系統的等寬字，方格大小才不會變 */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-ascii: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 顏色分工
+     墨灰 = 環境（方格、軌道、小魚、還沒有「你」的資訊）
+     紫色 = 你的旅程（stage 卡片、主角、你現在和走過的點） */
+  --ink: #3d3d3d;
+  --ink-soft: #666;
+  --journey-now: #635ca0;  /* stage 5 的紫 */
+  --journey-past: #acaad1; /* stage 3 的紫 */
+  --journey-deep: #524f78; /* stage 6 的紫 */
+}
+
+html {
+  background-color: var(--paper);
+}
+
+/* ===== 固定不動的舞台（ocean.js） =====
+   #ocean：方格、小魚、主角鯨鯊。固定在畫面上，內容（z-index 2）從上面捲過去 */
+.stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  pointer-events: none;
+  font-family: var(--font-ascii); /* 畫 ASCII 用的字體 */
+}
+
+#ocean {
+  z-index: 0;
+}
+
+/* #lake：湖的水域、節點和小標題（lake.js），疊在海洋上面、內容下面 */
+#lake {
+  z-index: 1;
+}
+
+.landing,
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* 雷達上的字（環名稱、水深、主題）用等寬字 */
+#story-radar text,
+#radar text {
+  font-family: var(--font-mono);
+}
+
+body {
+  overflow-x: clip; /* 捲動敘事區比 body 寬，避免出現水平捲軸 */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: var(--font-sans);
+  line-height: 1.6; /* 段落和清單：行距鬆一點，讀起來不急 */
+}
+
+/* 標題：字距收緊一點，大字才不會散；行高比內文緊 */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* 小標籤：Stage 1 of 6、來源、篩選說明……一律等寬字 */
+.detail-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+
+
+/* ===== 點旁邊的 pop up（底色和字色由 JS 依 stage 設定） ===== */
+#detail {
+  position: absolute;
+  z-index: 3;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 24px 28px;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  pointer-events: auto;
+  transform-origin: left center;
+}
+
+/* 出現在點的左邊時，從右邊長出來 */
+#detail.from-left {
+  transform-origin: right center;
+}
+
+#detail[hidden] {
+  display: none;
+}
+
+#detail h2 {
+  margin: 4px 32px 12px 0; /* 右邊留位置給關閉按鈕 */
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+/* 卡片裡的文字一律跟著卡片的字色，對比度才算得準 */
+#detail .detail-meta,
+.step-card .detail-meta {
+  color: inherit;
+}
+
+#detail a {
+  color: inherit;
+}
+
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.popup-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 節點的點擊範圍：節點本身畫在 #lake 畫布上，這個圓是透明的。
+   滑鼠停著、鍵盤移到、選中時的樣子也由 lake.js 畫（周圍一圈小符號 + 小標題 + 方框） */
+.dot {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.dot:focus {
+  outline: none;
+}
+
+/* 身份篩選 */
+#status-filter {
+  margin: 0 0 8px;
+  padding: 0;
+  border: none;
+}
+
+#status-filter legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.status-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.status-options label {
+  cursor: pointer;
+}
+
+/* 選項的按鈕：跟背景方格一樣的直長方形（12 × 17，同圖例的色塊）。
+   沒選的是空心框；選中的整格填滿，樣子跟圖例裡的水域色塊一樣 */
+.status-options input {
+  appearance: none;
+  width: 12px;
+  height: 17px;
+  margin: 0 6px 0 0;
+  border: 1.5px solid #9faebc; /* 湖最深那一層的藍灰 */
+  border-radius: 0;
+  background: var(--paper);
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+.status-options input:checked {
+  border: 0;
+  background: #9faebc;
+  outline: 1px solid rgba(35, 35, 35, 0.08);
+}
+
+.status-options input:focus-visible {
+  outline: 2px solid var(--journey-now);
+  outline-offset: 2px;
+}
+
+
+/* ===== Landing ===== */
+/* 滿版：突破 body 的寬度和上方 padding */
+.landing {
+  position: relative;
+  height: 100vh;
+  margin: -24px calc(50% - 50vw) 0;
+  overflow: hidden;
+}
+
+/* 標題後面的紙色光暈，大小約等於鯊魚避開的中央橢圓（寬 60%、高 32%） */
+.landing-pool {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 36% 26% at 50% 50%,
+    rgba(247, 246, 243, 0.95) 0%,
+    rgba(247, 246, 243, 0.7) 55%,
+    rgba(247, 246, 243, 0) 100%); /* = var(--paper) */
+}
+
+.landing-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(800px, calc(100vw - 32px)); /* 夠寬，大標題的第一行才放得下 */
+  text-align: center;
+  color: #1f1f1f;
+  text-wrap: balance; /* 每行長度平均，避免最後一行只剩一個字 */
+}
+
+.landing-eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--journey-deep);
+}
+
+.landing h1 {
+  margin: 0 0 16px;
+  font-size: clamp(26px, 5vw, 56px); /* 手機上小一點，第一行才不會超出畫面 */
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* 大標題固定分成兩行：「Big plans, small steps,」一行，「real life.」一行 */
+.landing h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.landing-lede {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.5;
+}
+
+.landing-cue {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.landing-cue span {
+  display: inline-block;
+  animation: cue-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes cue-bob {
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-cue span { animation: none; }
+}
+
+/* 不要在中間換行（例如 I-20 不要從連字號斷開） */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* 只給螢幕閱讀器的文字 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===== 開場 ===== */
+/* 只有幾行字。.intro 比一個畫面高，字黏在中間停一下，鯨鯊趁這段捲動從下方游過 */
+.intro {
+  height: 170vh;
+}
+
+.intro-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.intro-text {
+  width: min(680px, calc(100vw - 48px));
+  /* 字後面的紙色光暈，跟 landing 一樣，小魚游過也讀得清楚 */
+  background: radial-gradient(closest-side, rgba(247, 246, 243, 0.95) 60%, rgba(247, 246, 243, 0));
+  padding: 48px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.1vw, 27px);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 時間軸和湖之間的那一個畫面：停留短一點 */
+.interlude {
+  height: 140vh;
+}
+
+.intro-text p {
+  margin: 0 0 0.9em;
+}
+
+/* 會隨今天的日期改變的字 */
+.intro-text strong {
+  font-weight: 500;
+  color: var(--journey-now);
+}
+
+.intro-text .landing-cue {
+  font-size: 13px;
+  margin: 28px 0 0;
+}
+
+/* ===== 時間軸 ===== */
+/* .timeline 是捲動的長度（高度由 JS 設定），畫面黏在 .timeline-sticky */
+.timeline {
+  width: min(calc(100vw - 96px), 1400px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 56px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-head h2 {
+  margin: 0 0 8px;
+  max-width: 22em;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* 線畫在這個範圍裡（SVG），文字放在線上對應的位置（px，由 JS 設定） */
+.timeline-track {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.timeline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 心情軸：淡紫色的箭頭 + 「Feelings」 */
+.tl-axis {
+  fill: none;
+  stroke: var(--journey-past);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.timeline-axis {
+  position: absolute;
+  margin: 0;
+  /* 桌機：轉成直的，由下往上讀，貼在軸的左邊 */
+  transform: translate(-50%, -50%) rotate(-90deg) translateY(-14px);
+  font-size: 14px;
+  color: var(--journey-now);
+  white-space: nowrap;
+}
+
+/* 軸兩端的字：上面 lighter、下面 harder */
+.timeline-axis-end {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -100%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--journey-now);
+  white-space: nowrap;
+}
+
+.timeline-axis-end.is-low {
+  transform: translate(-50%, 0);
+}
+
+/* 時間軸最下面的捲動提示 */
+.timeline-cue {
+  flex: none;
+}
+
+/* 整條線是淡淡的墨色；走過的部分疊一條紫色 */
+.tl-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.22;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.tl-walked {
+  stroke: var(--journey-now);
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+/* 抵達：一個不顯眼的小箭頭 */
+.tl-arrival {
+  fill: none;
+  stroke: var(--journey-past);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tl-arrival.is-reached {
+  stroke: var(--journey-now);
+}
+
+.tl-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tl-arrow.is-reached {
+  stroke: var(--journey-now);
+  stroke-opacity: 1;
+}
+
+/* 亮點（拿到 offer）：一顆小星號，走到才亮 */
+.tl-spark {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--ink);
+  fill-opacity: 0.3;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 5px;
+}
+
+.tl-spark.is-reached {
+  fill: var(--journey-now);
+  fill-opacity: 1;
+}
+
+/* 站點：直的小方塊，跟背景的格子同一個比例 */
+.tl-station {
+  fill: var(--ink-soft);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.tl-station.is-reached {
+  fill: var(--journey-now);
+}
+
+.tl-station.is-active {
+  fill: var(--journey-deep);
+  stroke: var(--journey-now);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.tl-line,
+.tl-arrow,
+.tl-arrival,
+.tl-spark,
+.tl-station,
+.timeline-highlight,
+.timeline-arrival,
+.timeline-future {
+  transition: fill 0.4s, stroke 0.4s, fill-opacity 0.4s, stroke-opacity 0.4s, opacity 0.4s, color 0.4s;
+}
+
+.timeline-stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 站名：預設在點的正下方（side-below） */
+.timeline-stations li {
+  position: absolute;
+  width: min(190px, 14vw);
+  padding-top: 24px;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0.45; /* 還沒走到：只看得到淡淡的站名，知道路有多長 */
+  transition: opacity 0.4s;
+}
+
+/* 在點的上方 */
+.timeline-stations li.side-above {
+  padding-top: 0;
+  padding-bottom: 22px;
+  transform: translate(-50%, -100%);
+}
+
+/* 在點的左上（右邊要留給別的字時） */
+.timeline-stations li.side-above-left {
+  padding-top: 0;
+  padding-bottom: 22px;
+  width: min(230px, 20vw); /* 左上方比較空，寬一點、行數少一點，才不會頂到上面的大標題 */
+  transform: translate(-80%, -100%);
+}
+
+/* 在點的右下（線從左下往右上走時，正下方會被線穿過） */
+.timeline-stations li.side-below-right {
+  transform: translateX(-6px);
+  text-align: left;
+}
+
+.timeline-stations h3,
+.timeline-future h3 {
+  margin: 2px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.timeline-stations p,
+.timeline-future p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: pre-line; /* 資料裡的換行照樣顯示 */
+}
+
+.timeline-stations p {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* 走過的站：說明留著但淡一點；現在這一站最清楚 */
+.timeline-stations li.is-reached {
+  opacity: 0.65;
+}
+
+.timeline-stations li.is-reached p {
+  opacity: 1;
+}
+
+.timeline-stations li.is-active {
+  opacity: 1;
+}
+
+.timeline-stations li.is-active .detail-meta {
+  color: var(--journey-now);
+}
+
+/* 字的周圍留一圈紙色，萬一線經過，字也讀得清楚 */
+.timeline-stations li,
+.timeline-highlight,
+.timeline-arrival,
+.timeline-future {
+  text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
+}
+
+/* 亮點的字：在最高點的上方，兩行（Got offers! / Oh Congrats!） */
+.timeline-highlight {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, calc(-100% - 16px));
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.45;
+}
+
+.timeline-highlight strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.timeline-highlight span {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  opacity: 0; /* 走到才出現 */
+  transition: opacity 0.4s;
+}
+
+.timeline-highlight.is-reached {
+  opacity: 1;
+  color: var(--journey-now);
+}
+
+.timeline-highlight.is-reached span {
+  opacity: 1;
+}
+
+/* 抵達的字：小箭頭的上面 */
+.timeline-arrival {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 38px));
+  white-space: nowrap;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.timeline-arrival.is-reached {
+  opacity: 1;
+  color: var(--journey-now);
+}
+
+/* 終點：Future，在箭頭的右邊 */
+.timeline-future {
+  position: absolute;
+  transform: translate(18px, -22px);
+  text-align: center;
+  opacity: 0.45;
+}
+
+.timeline-future p {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.timeline-future.is-reached {
+  opacity: 1;
+}
+
+.timeline-future.is-reached h3 {
+  color: var(--journey-now);
+}
+
+.timeline-future.is-reached p {
+  opacity: 1;
+}
+
+.timeline-caption {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-stations li,
+  .timeline-stations p { transition: none; }
+}
+
+/* 卡片上的縮小版時間軸：六個小方塊 */
+.stage-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.stage-strip span[aria-hidden] {
+  width: 9px;
+  height: 13px; /* 跟背景的方格一樣是直的長方形 */
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.stage-strip span.is-past { opacity: 0.45; }
+.stage-strip span.is-now { opacity: 1; }
+
+.stage-strip .detail-meta {
+  margin-left: 8px;
+}
+
+.step-card .ring-counts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ===== 捲動敘事 ===== */
+/* .story 只是捲動的長度（高度由 JS 依 stage 數量設定），畫面本身黏在 .story-sticky */
+.story {
+  /* 突破 body 的 1100px，讓雷達佔更大的畫面 */
+  width: min(calc(100vw - 48px), 1600px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 湖 : 文字卡 ≈ 3 : 1（卡片最寬 360px） */
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.story-graphic {
+  position: relative; /* 圖例放在右下角 */
+  flex: 3 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#story-radar {
+  width: 100%;
+  max-height: 100vh;
+}
+
+/* 所有卡片疊在同一格（grid 1/1），一次只顯示一張 */
+.story-steps {
+  flex: 1 1 0;
+  max-width: 360px;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+}
+
+.step-card {
+  grid-area: 1 / 1;
+}
+
+/* 底色和字色由 JS 依 stage 設定 */
+.step-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border-radius: 24px;
+}
+
+.step-card h3 {
+  margin: 4px 0 10px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.step-card p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.step-card .detail-meta {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ===== 圖例 ===== */
+/* 三個環的說明放在湖的外面（右下角）：水域的顏色 + 節點的形狀 + 名稱 */
+.ring-legend {
+  position: absolute;
+  right: 8px;
+  bottom: 16vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.ring-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 一小塊水域：跟背景的格子一樣是直的長方形，顏色跟 lake.js 的 WATER 一樣 */
+.legend-water {
+  width: 12px;
+  height: 17px;
+  outline: 1px solid rgba(35, 35, 35, 0.08);
+}
+
+.legend-water.depth-0 { background: rgba(72, 104, 134, 0.5); }
+.legend-water.depth-1 { background: rgba(104, 136, 170, 0.34); }
+.legend-water.depth-2 { background: rgba(120, 126, 138, 0.2); }
+
+.legend-glyph {
+  width: 1em;
+  text-align: center;
+}
+
+.explore .ring-legend {
+  right: 48px;
+  bottom: 40px;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* ===== 探索區 ===== */
+/* 往上疊住捲動區最後一個畫面（-100vh），並撐滿整個視窗寬 */
+.explore-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  margin-top: -100vh;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none; /* 還沒出現前，不要擋住下面的捲動區 */
+}
+
+.explore {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 湖的四周留白：上面給標題和篩選，左右給湖岸外側的主題名稱 */
+#radar {
+  position: absolute;
+  inset: 100px 8vw 50px;
+  width: calc(100% - 16vw);
+  height: calc(100% - 150px);
+  overflow: visible; /* 主題名稱可以超出 viewBox */
+}
+
+#radar .dot {
+  pointer-events: auto;
+}
+
+/* 雷達疊在標題上面（點才不會被標題的紙色底蓋到一半）；
+   所以雷達上只有點可以點，水深色塊和線條讓滑鼠穿過去，標題的選項才按得到 */
+#radar {
+  z-index: 1;
+}
+
+#radar text {
+  pointer-events: none;
+}
+
+/* 標題和篩選放在左上角，軌道往右上斜，這裡正好是空的 */
+.explore-head {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: 48px;
+  max-width: 600px;
+  pointer-events: auto;
+  /* 跟雷達一樣，在字的後面鋪一層紙色，方格和小魚就不會干擾閱讀 */
+  border-radius: 12px;
+  background: rgba(247, 246, 243, 0.92);
+  box-shadow: 0 0 10px 8px rgba(247, 246, 243, 0.92); /* 邊緣柔和地淡出 */
+}
+
+.explore-head h2 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.explore-hint {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--journey-now);
+}
+
+/* ===== 結尾 ===== */
+/* 空的畫面，留給大魚 */
+.finale {
+  position: relative;
+  height: 160vh;
+  /* 突破 body 的寬度，結語才能靠在畫面左側 */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.finale-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* 結語：敘事用的襯線字。後面鋪一層紙色光暈，大魚游過時字也讀得清楚 */
+.finale-text {
+  width: max-content; /* 寬度跟著最長的那一行，不會因為視窗變寬而改變斷行 */
+  max-width: calc(100vw - 48px);
+  margin-left: 48px; /* 跟時間軸、探索區的標題對齊同一條左邊線 */
+  padding: 40px 48px 40px 0;
+  background: radial-gradient(closest-side, rgba(247, 246, 243, 0.95) 65%, rgba(247, 246, 243, 0));
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 1.9vw, 25px);
+  line-height: 1.45;
+}
+
+/* 固定三行：第一句一行，第二句在 "gather" 後面斷成兩行 */
+.finale-text span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* 手機：畫面太窄，一行放不下，讓字自己換行 */
+@media (max-width: 720px) {
+  .finale-text {
+    margin-left: 24px;
+    padding-right: 0;
+  }
+
+  .finale-text span {
+    white-space: normal;
+  }
+}
+
+.finale-text p {
+  margin: 0 0 0.9em;
+}
+
+.finale-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* 手機：上半部是軌道，下半部是卡片，卡片不會蓋到軌道 */
+@media (max-width: 720px) {
+  /* 時間軸改成直的：線在左邊，站名在右邊 */
+  .timeline {
+    width: calc(100vw - 40px);
+  }
+
+  .timeline-sticky {
+    padding: 28px 0 16px;
+    gap: 14px;
+  }
+
+  /* 站名在線的右邊，第一行對齊站點；只顯示站名，說明放在線下面的 .timeline-caption */
+  .timeline-stations li,
+  .timeline-stations li.side-above,
+  .timeline-stations li.side-above-left,
+  .timeline-stations li.side-below-right {
+    left: 36% !important;
+    width: 64%;
+    padding: 0;
+    transform: translateY(-22px);
+    text-align: left;
+  }
+
+  .timeline-stations h3,
+  .timeline-future h3 {
+    margin: 0 0 2px;
+    font-size: 15px;
+  }
+
+  .timeline-stations p,
+  .timeline-future p,
+  .timeline-highlight span {
+    display: none;
+  }
+
+  .timeline-stations li .detail-meta {
+    font-size: 11px;
+  }
+
+  /* 現在這一站的說明：固定顯示在線的下面，留三行的高度，換站時版面不會跳 */
+  .timeline-caption {
+    display: block;
+    margin: 0;
+    min-height: 4.2em;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .timeline-highlight,
+  .timeline-arrival,
+  .timeline-future {
+    left: 36% !important;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+
+  .timeline-highlight strong {
+    font-size: 13px;
+  }
+
+  .timeline-arrival {
+    font-size: 11px;
+    transform: translateY(1px); /* 往下一點，不要壓到上一站的站名 */
+  }
+
+  .timeline-future {
+    transform: translateY(-20%);
+  }
+
+  .timeline-arrival::before {
+    content: "← ";
+  }
+
+  .tl-arrival {
+    display: none; /* 手機用字前面的「←」代替小箭頭 */
+  }
+
+  .timeline-axis-end {
+    display: none; /* 手機：兩端的字寫在軸名後面 */
+  }
+
+  .intro-text {
+    width: calc(100vw - 48px);
+  }
+
+  .timeline-axis {
+    transform: translateY(-50%); /* 手機：橫的，接在箭頭後面 */
+    font-size: 12px;
+  }
+
+  /* 軌道和卡片一起垂直置中；卡片區的高度固定為最高那張卡片，切換時軌道不會跳動 */
+  .story-sticky {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .story-graphic {
+    flex: 0 0 auto;
+    height: auto;
+    flex-direction: column; /* 湖在上，圖例在下 */
+    align-items: stretch;
+  }
+
+  .story-steps {
+    flex: 0 0 auto;
+  }
+
+  .story-steps {
+    max-width: none;
+  }
+
+  /* 圖例改成橫的一排，放在湖的下面 */
+  .ring-legend {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .ring-legend li {
+    gap: 5px;
+  }
+
+  .legend-water {
+    width: 8px;
+    height: 12px;
+  }
+
+  .explore .ring-legend {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+  }
+
+  .step-card {
+    padding: 18px 20px;
+    border-radius: 20px;
+  }
+
+  .step-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+
+  .explore-head {
+    left: 20px;
+    right: 20px;
+    top: 24px;
+  }
+
+  /* 標題和篩選在上面，湖在下面 */
+  #radar {
+    inset: 250px 44px 24px;
+    width: calc(100% - 88px);
+    height: calc(100% - 274px);
+  }
+}

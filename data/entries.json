@@ -1,0 +1,1441 @@
+{
+  "meta": {
+    "project": "Drift and Anchor",
+    "languages": [
+      "en"
+    ],
+    "sourcesChecked": null,
+    "disclaimer": {
+      "en": "This page is orientation, not legal advice. Check visa and tax rules with official sources and your school's international student office."
+    },
+    "country": "US",
+    "region": "dmv",
+    "regionLabel": {
+      "en": "Washington DC / Maryland / Virginia"
+    },
+    "rings": [
+      {
+        "id": "act",
+        "label": {
+          "en": "Act"
+        },
+        "legend": {
+          "en": "A student has to do this when they reach this stage."
+        }
+      },
+      {
+        "id": "understand",
+        "label": {
+          "en": "Understand"
+        },
+        "legend": {
+          "en": "A student should know this at this stage."
+        }
+      },
+      {
+        "id": "fit-in",
+        "label": {
+          "en": "Fit in"
+        },
+        "legend": {
+          "en": "This is how a student starts to belong."
+        }
+      }
+    ],
+    "topics": [
+      {
+        "id": "visa",
+        "label": {
+          "en": "Visa & status"
+        }
+      },
+      {
+        "id": "school",
+        "label": {
+          "en": "School"
+        }
+      },
+      {
+        "id": "money",
+        "label": {
+          "en": "Money"
+        }
+      },
+      {
+        "id": "work",
+        "label": {
+          "en": "Work"
+        }
+      },
+      {
+        "id": "life",
+        "label": {
+          "en": "Daily life"
+        }
+      },
+      {
+        "id": "culture",
+        "label": {
+          "en": "Culture"
+        }
+      }
+    ],
+    "statuses": [
+      {
+        "id": "considering",
+        "label": {
+          "en": "Still deciding"
+        },
+        "here": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "f1",
+        "label": {
+          "en": "F-1 student"
+        },
+        "here": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": "opt",
+        "label": {
+          "en": "On OPT"
+        },
+        "here": [
+          6
+        ]
+      }
+    ],
+    "journey": {
+      "axis": {
+        "en": "Feelings",
+        "high": {
+          "en": "lighter"
+        },
+        "low": {
+          "en": "harder"
+        }
+      },
+      "highlights": [
+        {
+          "t": 0.386,
+          "mood": 1.0,
+          "label": {
+            "en": "Got offers!"
+          },
+          "note": {
+            "en": "Oh, congrats!"
+          }
+        }
+      ],
+      "arrival": {
+        "t": 0.535,
+        "mood": 0.72,
+        "label": {
+          "en": "land in the US"
+        }
+      },
+      "end": {
+        "t": 0.905,
+        "mood": 0.95,
+        "label": {
+          "en": "Future"
+        },
+        "note": {
+          "en": "Job?\nPhD?\nNext country?\nGo home?"
+        }
+      },
+      "calendar": [
+        {
+          "months": [
+            9,
+            10
+          ],
+          "doing": {
+            "en": "taking tests and drafting their essays"
+          }
+        },
+        {
+          "months": [
+            11,
+            12
+          ],
+          "doing": {
+            "en": "submitting their applications"
+          }
+        },
+        {
+          "months": [
+            1,
+            2
+          ],
+          "doing": {
+            "en": "sending their last applications and waiting to hear back"
+          }
+        },
+        {
+          "months": [
+            3,
+            4
+          ],
+          "doing": {
+            "en": "hearing back and choosing between offers"
+          }
+        },
+        {
+          "months": [
+            5,
+            6
+          ],
+          "doing": {
+            "en": "getting their documents ready and applying for a visa"
+          }
+        },
+        {
+          "months": [
+            7
+          ],
+          "doing": {
+            "en": "booking flights, finding housing and packing"
+          }
+        },
+        {
+          "months": [
+            8
+          ],
+          "doing": {
+            "en": "flying out and starting orientation"
+          }
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": 1,
+      "title": {
+        "en": "The idea of studying abroad"
+      },
+      "narrative": {
+        "en": "You start to wonder about studying abroad.\nCurious, unsure, hopeful."
+      },
+      "mood": 0.61,
+      "t": 0.1,
+      "labelSide": "above"
+    },
+    {
+      "id": 2,
+      "title": {
+        "en": "Prepare and apply"
+      },
+      "narrative": {
+        "en": "The hardest stretch: test prep, essays and applications, with no answer in sight."
+      },
+      "mood": 0.0,
+      "t": 0.242,
+      "labelSide": "below"
+    },
+    {
+      "id": 3,
+      "title": {
+        "en": "Before you go"
+      },
+      "narrative": {
+        "en": "The visa interview adds a new worry, and the goodbyes start to feel real."
+      },
+      "mood": 0.69,
+      "t": 0.49,
+      "labelSide": "below"
+    },
+    {
+      "id": 4,
+      "title": {
+        "en": "First 30 days"
+      },
+      "narrative": {
+        "en": "Settling in, paperwork, getting used to things.\nEverything is new, and a little lonely."
+      },
+      "mood": 0.38,
+      "t": 0.641,
+      "labelSide": "below"
+    },
+    {
+      "id": 5,
+      "title": {
+        "en": "Everyday life"
+      },
+      "narrative": {
+        "en": "The semester goes on.\nLife, and work.\nThings start to make sense."
+      },
+      "mood": 0.67,
+      "t": 0.756,
+      "labelSide": "below-right"
+    },
+    {
+      "id": 6,
+      "title": {
+        "en": "Belonging"
+      },
+      "narrative": {
+        "en": "You find your people, and it starts to feel like home.\nYou manage your own life, and your dreams."
+      },
+      "mood": 0.89,
+      "t": 0.842,
+      "labelSide": "above-left"
+    }
+  ],
+  "entries": [
+    {
+      "id": "e01",
+      "stage": 1,
+      "ring": "understand",
+      "topic": "visa",
+      "title": {
+        "en": "What is an F-1 student visa?"
+      },
+      "label": {
+        "en": "F-1 visa"
+      },
+      "summary": {
+        "en": "The F-1 is the visa for full-time students. You get your I-20 from your school first, then book the interview. A visa is permission to enter, not permission to enroll."
+      },
+      "more": null,
+      "source": {
+        "name": "U.S. Department of State — Student Visa",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e02",
+      "stage": 2,
+      "ring": "understand",
+      "topic": "school",
+      "title": {
+        "en": "TOEFL iBT: the English proficiency test"
+      },
+      "label": {
+        "en": "TOEFL"
+      },
+      "summary": {
+        "en": "Most US graduate programs ask for TOEFL or IELTS. Since January 2026 the TOEFL iBT reports scores on a new 1–6 scale; the old 80 and 100 roughly match 4 and 5. Each school sets its own minimum — check the program page."
+      },
+      "more": null,
+      "source": {
+        "name": "ETS — TOEFL iBT score scale update",
+        "url": "https://toeflaccess.ets.org/help/en/articles/11758616-toefl-ibt-score-scale-update-what-you-need-to-know"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e03",
+      "stage": 2,
+      "ring": "understand",
+      "topic": "school",
+      "title": {
+        "en": "GRE: the graduate admissions test"
+      },
+      "label": {
+        "en": "GRE"
+      },
+      "summary": {
+        "en": "Some graduate programs require the GRE (verbal, quantitative, writing). More HCI and design programs are making it optional or dropping it — check each department's rules before applying."
+      },
+      "more": null,
+      "source": {
+        "name": "ETS — GRE",
+        "url": "https://www.ets.org/gre"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e04",
+      "stage": 1,
+      "ring": "understand",
+      "topic": "money",
+      "title": {
+        "en": "One year at UMD: about $62,500 for an international graduate student"
+      },
+      "label": {
+        "en": "Cost of a year"
+      },
+      "summary": {
+        "en": "UMD's own estimate for most graduate programs is $62,500 for 12 months without an assistantship, or $44,500 with one. That covers tuition and fees, $22,000 for living expenses, $3,500 for books and health insurance, and a $250 international student fee."
+      },
+      "more": {
+        "en": "This is the number UMD uses to check your proof of funds for the I-20, so it is the one to plan around. Some programs cost more, especially business master's programs ($70,500 to $86,500). Out-of-state graduate tuition is $1,916 per credit in 2026-27, so a year of 18 credits is about $34,500 before fees. Each dependent adds $6,250 a year. The figures change every year, so check the page for your program."
+      },
+      "source": {
+        "name": "UMD ISSS — Estimated Cost of Attendance",
+        "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/getting-started/international-students/admitted-f-1j-1-students/proof-financial-resources/estimated-cost-attendance"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e05",
+      "stage": 1,
+      "ring": "understand",
+      "topic": "work",
+      "title": {
+        "en": "OPT: work in the US for 12 months after graduation"
+      },
+      "label": {
+        "en": "OPT"
+      },
+      "summary": {
+        "en": "After graduating on F-1 you can apply for Optional Practical Training and work legally in the US for 12 months; STEM fields can extend it by 24 months."
+      },
+      "more": null,
+      "source": {
+        "name": "USCIS — Optional Practical Training",
+        "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e06",
+      "stage": 5,
+      "ring": "understand",
+      "topic": "work",
+      "title": {
+        "en": "CPT: permission to intern off campus while studying"
+      },
+      "label": {
+        "en": "CPT internships"
+      },
+      "summary": {
+        "en": "Curricular Practical Training lets F-1 students work off campus during their studies, but only when the training is part of the curriculum. Since August 2026 federal guidance has narrowed this further, and many schools now approve CPT only when the training is required to graduate."
+      },
+      "more": null,
+      "source": {
+        "name": "DHS — Study in the States",
+        "url": "https://studyinthestates.dhs.gov/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e07",
+      "stage": 1,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Over 1.1 million international students in the US — you are not alone"
+      },
+      "label": {
+        "en": "1.1M students"
+      },
+      "summary": {
+        "en": "In the 2025/26 academic year there were 1,146,163 international students in the US, slightly fewer than the year before. Every administrative process at your school has been done by someone before you."
+      },
+      "more": null,
+      "source": {
+        "name": "IIE Open Doors",
+        "url": "https://opendoorsdata.org/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e08",
+      "stage": 3,
+      "ring": "act",
+      "topic": "visa",
+      "title": {
+        "en": "SEVIS I-901 fee: $350, pay before the interview"
+      },
+      "label": {
+        "en": "SEVIS fee"
+      },
+      "summary": {
+        "en": "After you get your I-20 and before the interview, pay the $350 SEVIS fee at FMJfee.com and bring the receipt to the interview. Pay at least three business days ahead."
+      },
+      "more": {
+        "en": "Your SEVIS ID is printed on your I-20; you need it to pay. Pay online and print the receipt — schools recommend leaving at least three business days before the interview so the payment shows up in the system. F-2 dependents don't pay this fee."
+      },
+      "source": {
+        "name": "FMJfee / ICE SEVIS",
+        "url": "https://www.fmjfee.com/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e09",
+      "stage": 3,
+      "ring": "act",
+      "topic": "visa",
+      "title": {
+        "en": "Visa application fee: $185"
+      },
+      "label": {
+        "en": "Visa fee"
+      },
+      "summary": {
+        "en": "The F-1 visa application (MRV) fee is $185, paid before you can book the interview. Add the $350 SEVIS fee, and possibly a new $250 visa integrity fee charged when the visa is issued."
+      },
+      "more": {
+        "en": "The $250 visa integrity fee comes from a 2025 law. It is collected only after your visa is approved, and as of 2026 consulates were rolling it out unevenly — check your embassy's fee page before your appointment. If every fee applies, the total is $785."
+      },
+      "source": {
+        "name": "U.S. Department of State — Student Visa",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e10",
+      "stage": 3,
+      "ring": "act",
+      "topic": "visa",
+      "title": {
+        "en": "What to bring to the visa interview"
+      },
+      "label": {
+        "en": "Interview papers"
+      },
+      "summary": {
+        "en": "Passport, I-20, DS-160 confirmation page, fee receipts, proof of finances, admission letter. The interview usually lasts only a few minutes — answer honestly and briefly."
+      },
+      "more": {
+        "en": "The officer may also ask for transcripts, test scores, and proof that you or your sponsor can pay for the first year. The funding amounts on your I-20 should match the financial documents you bring. Sign your I-20 before you go."
+      },
+      "source": {
+        "name": "DHS Study in the States — Prepare for your visa interview",
+        "url": "https://studyinthestates.dhs.gov/2018/08/students-prepare-your-visa-interview"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e11",
+      "stage": 3,
+      "ring": "act",
+      "topic": "money",
+      "title": {
+        "en": "The I-20 needs proof of finances"
+      },
+      "label": {
+        "en": "Proof of funds"
+      },
+      "summary": {
+        "en": "Before issuing the I-20, your school needs proof of finances: savings or sponsorship covering the first year of tuition plus living costs. Prepare it early, not at the last minute."
+      },
+      "more": {
+        "en": "At UMD, your funding has to meet or exceed the estimated cost of attendance, and only guaranteed amounts count. If the money is in someone else's name, such as a parent, you also need a sponsor letter. Assistantship or scholarship award letters count as funding."
+      },
+      "source": {
+        "name": "UMD ISSS — Proof of Financial Resources",
+        "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/getting-started/students/admitted-f-1j-1-students/proof-financial-resources"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e12",
+      "stage": 3,
+      "ring": "understand",
+      "topic": "visa",
+      "title": {
+        "en": "Interview wait times vary by location — check before you book"
+      },
+      "label": {
+        "en": "Interview wait"
+      },
+      "summary": {
+        "en": "The State Department has a tool for interview wait times, and they vary a lot by consulate. In peak season the wait can be weeks, so check as soon as you get your I-20."
+      },
+      "more": null,
+      "source": {
+        "name": "U.S. Department of State — Visa Wait Times",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e13",
+      "stage": 6,
+      "ring": "understand",
+      "topic": "visa",
+      "title": {
+        "en": "After you finish, F-1 gives you a 60-day grace period"
+      },
+      "label": {
+        "en": "Grace period"
+      },
+      "summary": {
+        "en": "When your program or OPT ends, you have 60 days to leave the US, transfer, start a new program, or change status. Leaving the country ends the grace period early."
+      },
+      "more": {
+        "en": "A 2026 DHS rule would have cut this to 30 days. A federal court vacated that rule on November 16, 2026, so the 60-day period still applies as of December 2026. The government may appeal — confirm with ISSS before you graduate."
+      },
+      "source": {
+        "name": "DHS Study in the States — Completing a program",
+        "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/completions-and-terminations/complete-program"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e14",
+      "stage": 4,
+      "ring": "understand",
+      "topic": "visa",
+      "title": {
+        "en": "The rules for keeping your F-1 status"
+      },
+      "label": {
+        "en": "Keeping status"
+      },
+      "summary": {
+        "en": "Stay enrolled full-time, keep your grades up, report address changes within 10 days, and get a travel signature before leaving the country. Status matters more than the visa itself: an expired visa is fine while you stay in the US, but a lost status is not."
+      },
+      "more": null,
+      "source": {
+        "name": "DHS — Study in the States",
+        "url": "https://studyinthestates.dhs.gov/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e15",
+      "stage": 5,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Thanksgiving: the fourth Thursday of November — November 26 in 2026"
+      },
+      "label": {
+        "en": "Thanksgiving"
+      },
+      "summary": {
+        "en": "The biggest family holiday in the US. Schools close, dorms go quiet, many shops shut — and it is often the first time you feel homesick. The turkey dinner usually comes from someone else inviting you over."
+      },
+      "more": null,
+      "source": {
+        "name": "timeanddate — Thanksgiving Day",
+        "url": "https://www.timeanddate.com/holidays/us/thanksgiving-day"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e16",
+      "stage": 3,
+      "ring": "fit-in",
+      "topic": "money",
+      "title": {
+        "en": "Black Friday: the day after Thanksgiving, the biggest sale season of the year"
+      },
+      "label": {
+        "en": "Black Friday"
+      },
+      "summary": {
+        "en": "Black Friday falls on November 27 in 2026, followed by Cyber Monday. If you want a laptop, appliances, or winter clothes, wait for this week — but don't buy things you don't need just because they are cheap."
+      },
+      "more": null,
+      "source": {
+        "name": "timeanddate — Black Friday",
+        "url": "https://www.timeanddate.com/holidays/us/black-friday"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e17",
+      "stage": 3,
+      "ring": "act",
+      "topic": "life",
+      "title": {
+        "en": "International students must have health insurance"
+      },
+      "label": {
+        "en": "Health insurance"
+      },
+      "summary": {
+        "en": "UMD requires every full-time graduate student to have health insurance, and enrolls you in the school plan (SHIP) by default. Healthcare in the US is expensive — don't go without coverage; the campus health center is your first stop."
+      },
+      "more": {
+        "en": "If you already have a plan, you have to submit a waiver by the deadline or the SHIP charge stays on your student bill. Plans bought before arrival should meet US Affordable Care Act standards to qualify for a waiver."
+      },
+      "source": {
+        "name": "UMD University Health Center — Mandatory Insurance",
+        "url": "https://www.health.umd.edu/mandatory-insurance"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e18",
+      "stage": 3,
+      "ring": "understand",
+      "topic": "life",
+      "title": {
+        "en": "Housing: on-campus dorms vs. off-campus shared apartments"
+      },
+      "label": {
+        "en": "Housing"
+      },
+      "summary": {
+        "en": "Most graduate students live off campus. Shared apartments around College Park are the norm — check safety, Metro or bus access, and winter heating first. Read the lease and deposit terms before signing."
+      },
+      "more": null,
+      "source": {
+        "name": "UMD Department of Resident Life",
+        "url": "https://reslife.umd.edu/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e19",
+      "stage": 3,
+      "ring": "act",
+      "topic": "life",
+      "title": {
+        "en": "Packing checklist: passport, I-20, insurance, housing confirmation"
+      },
+      "label": {
+        "en": "Packing list"
+      },
+      "summary": {
+        "en": "Keep your passport, I-20, admission letter, insurance card, and credit cards in your carry-on. Put spare clothes and adapters in checked luggage, and bring copies of prescriptions. Photograph important documents and store them in the cloud."
+      },
+      "more": {
+        "en": "At the airport, US border officers may ask to see your passport, visa, and signed I-20, so never pack them in a checked bag. Bring printed copies of your admission letter and financial documents too."
+      },
+      "source": {
+        "name": "UMD International Student & Scholar Services",
+        "url": "https://globalmaryland.umd.edu/offices/international-students-scholar-services"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e20",
+      "stage": 3,
+      "ring": "understand",
+      "topic": "life",
+      "title": {
+        "en": "DC has three airports — don't book the wrong one"
+      },
+      "label": {
+        "en": "Three airports"
+      },
+      "summary": {
+        "en": "IAD (Dulles, most international flights, about 1 hour from College Park), DCA (Reagan, closest to downtown, has a Metro station), BWI (Baltimore, more budget airlines). Check the airport code before booking."
+      },
+      "more": null,
+      "source": {
+        "name": "Metropolitan Washington Airports Authority",
+        "url": "https://www.flydulles.com/"
+      },
+      "place": {
+        "lat": 38.95408,
+        "lng": -77.45153,
+        "name": "Washington Dulles International Airport (IAD)",
+        "state": "VA"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e21",
+      "stage": 4,
+      "ring": "understand",
+      "topic": "money",
+      "title": {
+        "en": "Open a US bank account after you arrive: bring your passport, I-20, and proof of address"
+      },
+      "label": {
+        "en": "Bank account"
+      },
+      "summary": {
+        "en": "Most banks ask for a passport, I-20, and a US proof of address to open an account. Open a checking account first, then think about a credit card; a first card for an international student usually has a low limit, and its job is to start your credit history."
+      },
+      "more": null,
+      "source": {
+        "name": "UMD International Student & Scholar Services",
+        "url": "https://globalmaryland.umd.edu/offices/international-students-scholar-services"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e22",
+      "stage": 4,
+      "ring": "act",
+      "topic": "work",
+      "title": {
+        "en": "SSN: you can apply 10 days after arrival, once you have a campus job"
+      },
+      "label": {
+        "en": "SSN"
+      },
+      "summary": {
+        "en": "You need a job to get a Social Security number: get a campus job offer first, then bring your passport, I-20, and offer letter to apply. You will need it for work, taxes, and credit cards."
+      },
+      "more": {
+        "en": "Wait at least 10 days after you arrive and until your school has registered your SEVIS record. You can apply no more than 30 days before your job starts. Bring your passport, I-94, I-20, job offer letter, and the support letter from ISSS. The card comes by mail in a few weeks."
+      },
+      "source": {
+        "name": "Social Security Administration",
+        "url": "https://www.ssa.gov/ssnumber/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e23",
+      "stage": 4,
+      "ring": "act",
+      "topic": "life",
+      "title": {
+        "en": "SmarTrip card: DC's transit card"
+      },
+      "label": {
+        "en": "SmarTrip"
+      },
+      "summary": {
+        "en": "One SmarTrip card covers Metro rail and buses. College Park station is on the Green Line, about 30–40 minutes into DC; off-peak fares are cheaper. Register the card so you can report it if it is lost."
+      },
+      "more": {
+        "en": "Since May 2026 you can also tap a contactless credit or debit card, or a phone wallet, at Metrorail gates — no SmarTrip needed for occasional rides. A registered SmarTrip still makes sense if you ride often, and it can live in your phone's wallet."
+      },
+      "source": {
+        "name": "WMATA — SmarTrip",
+        "url": "https://www.wmata.com/pay/smart-trip"
+      },
+      "place": {
+        "lat": 38.97794,
+        "lng": -76.9287,
+        "name": "College Park Metro Station (Green Line)",
+        "state": "MD"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e24",
+      "stage": 4,
+      "ring": "fit-in",
+      "topic": "school",
+      "title": {
+        "en": "UMD campus: start with Stamp and McKeldin"
+      },
+      "label": {
+        "en": "UMD campus"
+      },
+      "summary": {
+        "en": "Stamp Student Union is the center for food, clubs, and events; McKeldin Library is where you pull all-nighters. Walk around during the first week — it beats reading a map."
+      },
+      "more": null,
+      "source": {
+        "name": "University of Maryland",
+        "url": "https://www.umd.edu/"
+      },
+      "place": {
+        "lat": 38.97958,
+        "lng": -76.94004,
+        "name": "University of Maryland, College Park",
+        "state": "MD"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e25",
+      "stage": 4,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "H Mart: go here when you miss the taste of home"
+      },
+      "label": {
+        "en": "H Mart"
+      },
+      "summary": {
+        "en": "The H Mart on Georgia Avenue in Wheaton is a large Korean supermarket a short drive from College Park — instant noodles, sauces, hot pot ingredients, prepared food. Your first visit will feel like being back in Asia."
+      },
+      "more": null,
+      "source": {
+        "name": "H Mart",
+        "url": "https://www.hmart.com/"
+      },
+      "place": {
+        "lat": 39.05235,
+        "lng": -77.04959,
+        "name": "H Mart, Wheaton",
+        "state": "MD"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e26",
+      "stage": 4,
+      "ring": "act",
+      "topic": "school",
+      "title": {
+        "en": "ISSS orientation: go, no excuses"
+      },
+      "label": {
+        "en": "Orientation"
+      },
+      "summary": {
+        "en": "The international student office orientation covers the details that get people in trouble: course registration, work rules, travel signatures, taxes. One session saves you many detours."
+      },
+      "more": {
+        "en": "Every new international student has to complete ISSS's Welcome Check-In, which collects your immigration documents and registers your record. The international student orientation is online; graduate students also complete a separate New Graduate Student Orientation."
+      },
+      "source": {
+        "name": "UMD ISSS — Pre-Arrival Activities",
+        "url": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/getting-started/students/admitted-f-1j-1-students/pre-arrival-activities"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e27",
+      "stage": 4,
+      "ring": "understand",
+      "topic": "work",
+      "title": {
+        "en": "On-campus jobs: max 20 hours a week during the semester"
+      },
+      "label": {
+        "en": "Campus jobs"
+      },
+      "summary": {
+        "en": "On F-1 you can only work on campus during the semester, no more than 20 hours a week; full-time in summer and winter breaks. TA, RA, library, and dining jobs are the usual options."
+      },
+      "more": null,
+      "source": {
+        "name": "DHS — Study in the States",
+        "url": "https://studyinthestates.dhs.gov/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e28",
+      "stage": 4,
+      "ring": "understand",
+      "topic": "life",
+      "title": {
+        "en": "UMD Alerts: safety alerts go straight to your phone"
+      },
+      "label": {
+        "en": "UMD Alerts"
+      },
+      "summary": {
+        "en": "Campus safety alerts arrive by text and email. Read the location and instructions first — don't panic at the headline alone; late-night alerts are often about off-campus incidents."
+      },
+      "more": null,
+      "source": {
+        "name": "UMD Alerts",
+        "url": "https://alert.umd.edu/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e29",
+      "stage": 6,
+      "ring": "act",
+      "topic": "money",
+      "title": {
+        "en": "Tax Day: April 15, 2027"
+      },
+      "label": {
+        "en": "Tax Day"
+      },
+      "summary": {
+        "en": "If you earned income in the US, you have to file taxes. Nonresident aliens usually file Form 1040-NR. Your school's ISSS office runs a tax workshop every spring — don't leave it to the last week."
+      },
+      "more": {
+        "en": "If you had US income, file Form 1040-NR plus Form 8843 by April 15. If you had no income, you still file Form 8843 alone, and its deadline is June 15. Maryland also has its own state return. Many schools give students free access to nonresident tax software — ask ISSS."
+      },
+      "source": {
+        "name": "TaxAct — 2027 Tax Deadlines",
+        "url": "https://blog.taxact.com/important-tax-dates-and-deadlines-2027/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e30",
+      "stage": 6,
+      "ring": "understand",
+      "topic": "money",
+      "title": {
+        "en": "Form 1040-NR: the tax return for nonresident aliens"
+      },
+      "label": {
+        "en": "Form 1040-NR"
+      },
+      "summary": {
+        "en": "For your first five years on F-1 you are usually a nonresident alien for tax purposes, so you file Form 1040-NR instead of Form 1040. Even with no income, file Form 8843 to show you had a filing obligation but zero income."
+      },
+      "more": null,
+      "source": {
+        "name": "IRS — International Taxpayers",
+        "url": "https://www.irs.gov/individuals/international-taxpayers"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e31",
+      "stage": 6,
+      "ring": "understand",
+      "topic": "money",
+      "title": {
+        "en": "Maryland has a state income tax too"
+      },
+      "label": {
+        "en": "State tax"
+      },
+      "summary": {
+        "en": "Beyond federal tax, Maryland has its own state income tax to file. The state deadline usually matches the federal one — check the Maryland Comptroller's announcements for details."
+      },
+      "more": null,
+      "source": {
+        "name": "Maryland Comptroller",
+        "url": "https://www.marylandtaxes.gov/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e32",
+      "stage": 5,
+      "ring": "understand",
+      "topic": "life",
+      "title": {
+        "en": "For a doctor, start at the campus health center"
+      },
+      "label": {
+        "en": "Seeing a doctor"
+      },
+      "summary": {
+        "en": "The UMD University Health Center is cheaper than outside clinics for colds, prescriptions, and vaccines, and insurance usually covers it. Emergency rooms are very expensive — don't go there for non-emergencies."
+      },
+      "more": null,
+      "source": {
+        "name": "UMD University Health Center",
+        "url": "https://health.umd.edu/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e33",
+      "stage": 5,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Winter in the DMV: it snows, and heating is survival"
+      },
+      "label": {
+        "en": "Winter"
+      },
+      "summary": {
+        "en": "January lows hover around freezing, and it snows. When renting, check the heating, buy a real winter coat, and learn to read the school's closure notices. Metro runs late on snowy days."
+      },
+      "more": null,
+      "source": {
+        "name": "National Weather Service — Baltimore/Washington",
+        "url": "https://www.weather.gov/lwx/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e34",
+      "stage": 5,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Small talk: a required course in American classrooms and elevators"
+      },
+      "label": {
+        "en": "Small talk"
+      },
+      "summary": {
+        "en": "\"How's it going?\" doesn't need a real answer — 'good' is enough. Speaking up and raising your hand in class counts as participation; staying silent can read as unprepared."
+      },
+      "more": null,
+      "source": {
+        "name": "Author's experience, first semester at UMD (Fall 2026)",
+        "url": ""
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e35",
+      "stage": 5,
+      "ring": "understand",
+      "topic": "money",
+      "title": {
+        "en": "Phone plan: start with prepaid, then consider a contract"
+      },
+      "label": {
+        "en": "Phone plan"
+      },
+      "summary": {
+        "en": "Without a US credit history, a prepaid plan is simplest. T-Mobile, AT&T, and Verizon all offer prepaid options; there are often carrier booths on campus, but don't rush into a long contract."
+      },
+      "more": null,
+      "source": {
+        "name": "Author's experience, first semester at UMD (Fall 2026)",
+        "url": ""
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e36",
+      "stage": 6,
+      "ring": "act",
+      "topic": "work",
+      "title": {
+        "en": "OPT application window: you can file 90 days before graduation"
+      },
+      "label": {
+        "en": "OPT window"
+      },
+      "summary": {
+        "en": "You can apply for OPT as early as 90 days before graduation and as late as the end of your 60-day grace period after graduation. File early: USCIS takes months to process, and filing late means starting work late."
+      },
+      "more": {
+        "en": "First ask ISSS for an OPT recommendation; they issue a new I-20. Then file Form I-765 online with USCIS within 30 days of that recommendation, and no later than 60 days after your program ends. The fee was $470 as of January 2026. Processing can take months; premium processing costs extra."
+      },
+      "source": {
+        "name": "USCIS — Optional Practical Training",
+        "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e37",
+      "stage": 6,
+      "ring": "understand",
+      "topic": "work",
+      "title": {
+        "en": "STEM OPT extension: 24 more months"
+      },
+      "label": {
+        "en": "STEM OPT"
+      },
+      "summary": {
+        "en": "STEM graduates can extend OPT by 24 months after the first 12, for 36 months in total. Whether HCI counts as STEM depends on the CIP code on your I-20 — ask ISSS first."
+      },
+      "more": null,
+      "source": {
+        "name": "USCIS — Optional Practical Training",
+        "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e38",
+      "stage": 6,
+      "ring": "understand",
+      "topic": "work",
+      "title": {
+        "en": "H-1B lottery: registration opens every March"
+      },
+      "label": {
+        "en": "H-1B lottery"
+      },
+      "summary": {
+        "en": "The H-1B work visa has an annual cap, and employers register for the lottery each March. Since 2026 the lottery is weighted by wage level, so higher-paid offers get more chances. Your OPT period is the key window for finding an employer willing to sponsor you."
+      },
+      "more": null,
+      "source": {
+        "name": "USCIS — H-1B Specialty Occupations",
+        "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e39",
+      "stage": 6,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "All Smithsonian museums are free"
+      },
+      "label": {
+        "en": "Free museums"
+      },
+      "summary": {
+        "en": "The Smithsonian museums on the National Mall are all free: Natural History, Air and Space, American History, African Art. A weekend go-to for students — no tickets, and most galleries need no reservation."
+      },
+      "more": null,
+      "source": {
+        "name": "Smithsonian Institution",
+        "url": "https://www.si.edu/"
+      },
+      "place": {
+        "lat": 38.89048,
+        "lng": -77.0219,
+        "name": "National Mall",
+        "state": "DC"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e40",
+      "stage": 6,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Cherry blossom season: late March to early April at the Tidal Basin"
+      },
+      "label": {
+        "en": "Cherry blossoms"
+      },
+      "summary": {
+        "en": "Every year in late March and early April, the cherry blossoms around the Tidal Basin bloom — the most beautiful two weeks in DC. Bloom dates vary each year and the National Park Service publishes a forecast; go on a weekday to avoid the crowds."
+      },
+      "more": null,
+      "source": {
+        "name": "National Park Service — Cherry Blossom",
+        "url": "https://www.nps.gov/subjects/cherryblossom/index.htm"
+      },
+      "place": {
+        "lat": 38.88521,
+        "lng": -77.03659,
+        "name": "Tidal Basin",
+        "state": "DC"
+      },
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e41",
+      "stage": 6,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Maryland crabs: a local point of pride"
+      },
+      "label": {
+        "en": "Maryland crabs"
+      },
+      "summary": {
+        "en": "Blue crabs are Maryland's signature food, and eating crabs in summer is a local social event. Your first time, learn to use the mallet and don't worry about getting messy — everyone does."
+      },
+      "more": null,
+      "source": {
+        "name": "Visit Maryland",
+        "url": "https://www.visitmaryland.org/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e42",
+      "stage": 6,
+      "ring": "fit-in",
+      "topic": "culture",
+      "title": {
+        "en": "Find your people: join a student group"
+      },
+      "label": {
+        "en": "Find your people"
+      },
+      "summary": {
+        "en": "Student groups are the fastest way to meet people. At UMD you can join academic, political, arts, cultural and religious groups, among many others: there are more than 900 clubs and groups. Don't wait until you feel settled to join. Newcomers are the reason clubs exist."
+      },
+      "more": null,
+      "source": {
+        "name": "University of Maryland — Student Organizations",
+        "url": "https://umd.edu/student-life/student-organizations"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e43",
+      "stage": 2,
+      "ring": "act",
+      "topic": "school",
+      "title": {
+        "en": "Recommendation letters: ask a professor or a supervisor"
+      },
+      "label": {
+        "en": "Recommendation letters"
+      },
+      "summary": {
+        "en": "Most graduate programs ask for two or three recommendation letters. Ask a professor or a supervisor who knows your work well, and ask early — at least a month before the deadline."
+      },
+      "more": {
+        "en": "You only give their names and email addresses. They write and upload the letters themselves, so give them your resume and the deadlines, and remind them gently before the due date."
+      },
+      "source": {
+        "name": "The GradCafe — Grad School Application Checklist",
+        "url": "https://blog.thegradcafe.com/grad-school-application-checklist/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e44",
+      "stage": 2,
+      "ring": "act",
+      "topic": "school",
+      "title": {
+        "en": "Statement of Purpose: why this program, why you"
+      },
+      "label": {
+        "en": "Statement of Purpose"
+      },
+      "summary": {
+        "en": "The Statement of Purpose is a short essay about your interests, goals, and why this program fits you. Write one version for each program, and name what draws you to that program."
+      },
+      "more": {
+        "en": "Check each program's prompt and length first — they are different. Keep it focused on your academic interests and future plans, not your whole life story."
+      },
+      "source": {
+        "name": "The GradCafe — Grad School Application Checklist",
+        "url": "https://blog.thegradcafe.com/grad-school-application-checklist/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e45",
+      "stage": 2,
+      "ring": "act",
+      "topic": "money",
+      "title": {
+        "en": "Application fees: they add up"
+      },
+      "label": {
+        "en": "Application fees"
+      },
+      "summary": {
+        "en": "Most US graduate programs charge an application fee, often $50–$100 per school. If you apply to six schools, that can be $300–$600 before you are admitted anywhere."
+      },
+      "more": {
+        "en": "Some schools offer fee waivers for financial hardship or for certain programs — check each school's waiver page before you pay."
+      },
+      "source": {
+        "name": "UNLV — Graduate School Application Materials",
+        "url": "https://www.unlv.edu/career-services-workforce-dev/student-alumni-resources/grad-application-materials"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e46",
+      "stage": 2,
+      "ring": "act",
+      "topic": "school",
+      "title": {
+        "en": "Resume or CV — and a portfolio for design programs"
+      },
+      "label": {
+        "en": "Resume and portfolio"
+      },
+      "summary": {
+        "en": "Upload a resume or CV listing your education, work, and skills. For design and HCI programs, you may also need a portfolio — a few projects that show how you think and work, not just finished screens."
+      },
+      "more": {
+        "en": "Keep it short, one to two pages, and make sure the dates match your other documents."
+      },
+      "source": {
+        "name": "The GradCafe — Grad School Application Checklist",
+        "url": "https://blog.thegradcafe.com/grad-school-application-checklist/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    },
+    {
+      "id": "e47",
+      "stage": 2,
+      "ring": "act",
+      "topic": "school",
+      "title": {
+        "en": "Application deadlines: fall programs usually close in December or January"
+      },
+      "label": {
+        "en": "Application deadlines"
+      },
+      "summary": {
+        "en": "Most US graduate programs admit students for the fall, and their deadlines usually fall in December or January. Each program sets its own date — check the program page, not a general guide, and note whether it is a priority deadline or a final deadline."
+      },
+      "more": {
+        "en": "Submit at least a few days early: portals slow down on deadline day. For example, UMD's HCIM program for Fall 2027 asks applicants to apply by January 20, 2027 for best consideration, with a final deadline of March 3, 2027. A new cohort starts each fall, with no spring admission."
+      },
+      "source": {
+        "name": "UMD HCIM Admissions",
+        "url": "https://ischool.umd.edu/academics/masters-programs/master-of-science-in-human-computer-interaction/admissions/"
+      },
+      "place": null,
+      "country": "US",
+      "region": "dmv"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift and Anchor</title>
+  <!-- 字體（Google Fonts）：Inter = 標題和一般文字；Newsreader = 敘事的句子；IBM Plex Mono = 標籤和數據 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 全站共用、固定不動的 ASCII 海洋（ocean.js）：方格、小魚、主角鯨鯊。
+       捲動時畫布不動，只有內容往上捲，所以格線永遠對齊 -->
+  <canvas id="ocean" class="stage-canvas" aria-hidden="true"></canvas>
+  <!-- 湖（lake.js）：疊在海洋上面、同樣固定不動，一格一格填在同一組方格上 -->
+  <canvas id="lake" class="stage-canvas" aria-hidden="true"></canvas>
+
+  <!-- Landing：歡迎文字，背景就是上面的海洋 -->
+  <header class="landing">
+    <!-- 標題後面的淡色光暈，讓字在游動的背景上也讀得清楚 -->
+    <div class="landing-pool" aria-hidden="true"></div>
+    <div class="landing-text">
+      <p class="landing-eyebrow">Drift and Anchor</p>
+      <h1><span>Big plans, small steps,</span> <span>real life.</span></h1>
+      <p class="landing-lede">
+        From the first late-night “what if” to the day your <span class="nowrap">I-20</span> is in hand,
+        and a new land starts feeling like home.
+      </p>
+      <p class="landing-cue">Scroll to begin <span aria-hidden="true">↓</span></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 開場：只有文字，鯨鯊從字的下方游過去。日期和「現在大家在做什麼」由 main.js 依今天的日期填入；
+         沒有 JavaScript 時顯示下面這段不含日期的文字 -->
+    <section class="intro" aria-label="Where the application calendar is today">
+      <div class="intro-sticky">
+        <div class="intro-text">
+          <p class="intro-now">Every year, people preparing to study abroad follow roughly the same calendar.</p>
+          <p class="intro-next">If you're only starting to think about it, you'd be looking at the next application cycle.</p>
+          <p>Here's the whole journey to the US, in six stages.</p>
+          <p class="landing-cue">Scroll down to see <span aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 時間軸：先把六個階段走一遍。線的高低是那個階段的心情，鯨鯊沿著線游。
+         線是 main.js 畫的 SVG；清單是站名和說明 -->
+    <section class="timeline" aria-labelledby="timeline-heading">
+      <div class="timeline-sticky">
+        <div class="timeline-head">
+          <p class="landing-eyebrow">The journey</p>
+          <h2 id="timeline-heading">Six stages, from the first idea to feeling at home</h2>
+          <!-- 給螢幕閱讀器：線的高低是什麼意思（看得到的人看左邊的軸和表情） -->
+          <p class="visually-hidden">The height of the line shows how each stage feels: higher is lighter, lower is harder.</p>
+        </div>
+        <div class="timeline-track">
+          <svg class="timeline-svg" aria-hidden="true"></svg>
+          <!-- 以下的文字和位置都由 main.js 從資料填入 -->
+          <p class="timeline-axis detail-meta" aria-hidden="true"></p>
+          <p class="timeline-axis-end is-high" aria-hidden="true"></p>
+          <p class="timeline-axis-end is-low" aria-hidden="true"></p>
+          <ol class="timeline-stations"></ol>
+          <p class="timeline-highlight"></p>
+          <p class="timeline-arrival detail-meta"></p>
+          <div class="timeline-future"></div>
+        </div>
+        <!-- 手機用：現在這一站的說明（桌機的說明直接寫在站名旁邊） -->
+        <p class="timeline-caption" aria-hidden="true"></p>
+        <!-- 捲動提示 -->
+        <p class="landing-cue timeline-cue">Keep scrolling <span aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
+    <!-- 喘口氣：時間軸和湖之間的一個畫面，只有幾行字，預告接下來要看什麼 -->
+    <section class="intro interlude" aria-label="What comes next">
+      <div class="intro-sticky">
+        <div class="intro-text">
+          <p>Now let's break it down: what comes up at each stage.</p>
+          <p>Some things you'll need to act on. Some are good to know in advance. And some simply help you feel at home.</p>
+          <p class="landing-cue">Keep scrolling <span aria-hidden="true">↓</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 捲動敘事：整個畫面黏住不動，捲動只用來切換卡片（一張淡出往上，下一張從下面浮上來） -->
+    <section class="story" aria-label="The journey, stage by stage">
+      <div class="story-sticky">
+        <div class="story-graphic">
+          <svg id="story-radar" role="img" aria-label="A lake that fills in as you scroll through the six stages of the journey. Each mark is one thing a student runs into, labelled with a short title. A whale shark swims to the stage you are reading about."></svg>
+          <!-- 圖例：三層水域和節點形狀的意思（main.js 填入） -->
+          <ul class="ring-legend" aria-label="What the shapes and water colours mean"></ul>
+        </div>
+        <!-- aria-live：換卡片時，螢幕閱讀器會念出新的卡片 -->
+        <div class="story-steps" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 自由探索：往上疊住捲動區最後一個畫面，軌道放大到滿版後才出現標題和篩選 -->
+    <div class="explore-wrap">
+      <section class="explore" aria-labelledby="explore-heading">
+        <svg id="radar" role="group" aria-label="Radar of newcomer topics, arranged in three rings: act, understand, and fit in"></svg>
+        <ul class="ring-legend" aria-label="What the shapes and water colours mean"></ul>
+
+        <div class="explore-head">
+          <h2 id="explore-heading">Explore the whole system</h2>
+          <!-- 副標：告訴讀者節點可以點 -->
+          <p class="explore-hint">Click or tap any node for details.</p>
+          <fieldset id="status-filter">
+            <legend>Where are you on the journey?</legend>
+            <div class="status-options"></div>
+          </fieldset>
+          <p id="status-note" class="detail-meta"></p>
+        </div>
+
+        <!-- 點擊 dot 後出現在點旁邊的 pop up -->
+        <div id="detail" role="dialog" aria-labelledby="detail-title" hidden></div>
+      </section>
+    </div>
+
+    <!-- 結尾：一個空的畫面。小魚圍著鯨鯊，排成一隻很大的鯨鯊（ocean.js 的 gather） -->
+    <section class="finale" aria-label="The end of the story">
+      <!-- 結語：黏在畫面左側，大魚從它後面游過 -->
+      <div class="finale-sticky">
+        <div class="finale-text">
+          <p>Small parts, shared currents, a shifting scale.</p>
+          <p><span>Over time, the weight you gather</span> <span>becomes the space you move through on your own terms.</span></p>
+        </div>
+      </div>
+      <p class="visually-hidden">The small fish gather around the whale shark and swim as one giant whale shark: everything you picked up along the way has made you bigger.</p>
+      <h2 class="visually-hidden">Everything in this guide</h2>
+      <ul class="entry-list visually-hidden"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+  <script type="module" src="ocean.js"></script>
+  <script type="module" src="lake.js"></script>
+</body>
+</html>
